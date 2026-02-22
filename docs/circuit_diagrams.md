@@ -1,35 +1,99 @@
-# Circuit Diagrams Documentation
+# Circuit Diagrams Documentation for ESP32 Automatic Bell System
 
-## ESP32 Automatic Bell System Circuit Diagram
+## Table of Contents
+1. [Overview](#overview)
+2. [Wiring Instructions](#wiring-instructions)
+3. [Safety Guidelines](#safety-guidelines)
+4. [ASCII Circuit Diagrams](#ascii-circuit-diagrams)
+5. [Pin Configuration](#pin-configuration)
+6. [Block Diagram](#block-diagram)
+7. [Hardware Components](#hardware-components)
+8. [Testing Procedures](#testing-procedures)
+9. [Troubleshooting Guide](#troubleshooting-guide)
 
-### Wiring Connections
-1. **ESP32 Pin Configuration**:
-    - GPIO Pin 23: Connected to the Relay Module
-    - GPIO Pin 22: Connected to the Buzzer
-    - GPIO Pin 21: Connected to a Button for manual activation
+---
 
-2. **Relay Module**:
-    - Connect VCC of Relay Module to the ESP32 5V
-    - Connect GND of Relay Module to the ESP32 GND
-    - Connect IN pin on Relay Module to GPIO Pin 23 of ESP32
+## Overview
+This documentation provides comprehensive information on the circuit diagrams, wiring, and connections for the ESP32 Automatic Bell System. The system integrates relay modules, 230V AC bells, and 5V buzzers for educational and practical applications.
 
-3. **Buzzer**:
-    - Connect positive terminal to GPIO Pin 22
-    - Connect negative terminal to GND
+## Wiring Instructions
+1. **Relay Module Connections:**  
+   Connect the relay module to the ESP32 as follows:  
+   - **IN1:** GPIO Pin (e.g., GPIO 23)
+   - **GND:** Ground
+   - **VCC:** 5V Power Supply
 
-4. **Button**:
-    - One terminal connected to GPIO Pin 21
-    - Other terminal connected to GND
+2. **230V AC Bell Wiring:**  
+   Connect as per your local regulations, ensuring that the relay is wired to control the 230V AC bell.
 
-### Safety Considerations
-- Ensure that all connections are secure to avoid short circuits.
-- Use resistors to avoid excessive current in GPIO pins.
-- Power the relay with an appropriate voltage according to the relay specifications.
+3. **5V Buzzer Connections:**  
+   - Connect the **positive** terminal to another GPIO pin (e.g., GPIO 22).
+   - Connect the **negative** terminal to Ground.
 
-### Component Specifications
-- **ESP32**: Do not exceed the voltage and current ratings. Operating voltage is typically 3.3V.
-- **Relay Module**: Ensure it can handle the load being switched. Use a relay with a safe operating voltage and current.
-- **Buzzer**: Check the voltage ratings and ensure the buzzer is compatible with the ESP32 GPIO outputs.
+## Safety Guidelines
+- Always work with the ESP32 and components in a dry environment to mitigate the risk of short circuits.
+- When working with high voltage (230V AC), ensure to abide by safety protocols to prevent electric shock.
+- Use proper insulation and housing for high voltage components.
 
-### Conclusion
-This documentation provides the necessary circuit diagram and safety guidelines for setting up the ESP32 Automatic Bell System. Ensure to follow the wiring instructions and safety considerations for a successful deployment.
+## ASCII Circuit Diagrams
+```
+          +----------+
+          |  ESP32   |
+          +----+-----+
+               | GPIO
+               | 23
+               |        +---------+
+               +------->| RELAY   |------- AC BELL
+               |        +---------+
+               |        | GND     |  
+               +------->| VCC     |  5V
+                        +---------+
+                           |  |
+                           |  +-------> BUZZER
+                           +------------------>
+```
+
+## Pin Configuration
+| Pin | Function          |
+|-----|------------------|
+| 23  | Relay Control     |
+| 22  | Buzzer Control    |
+| GND | Ground            |
+| VCC | +5V Supply        |
+
+## Block Diagram
+```
+                         +--------------+
+                         |   ESP32      |
+                         +--------------+
+                                |  
+                    +-----------+-----------+
+                    |                       |
+                 RELAY                    BUZZER
+                 CONTROL                 CONTROL
+                 (230V AC)               (5V)
+```
+
+## Hardware Components
+1. ESP32 Development Board
+2. Relay Module
+3. 230V AC Bell
+4. 5V Buzzer
+5. Power Supply
+6. Connecting Wires
+
+## Testing Procedures
+- After completing the wiring, power the system through the ESP32.
+- Use a simple program to toggle the GPIO pins connected to the relay and buzzer to ensure they function correctly.
+
+## Troubleshooting Guide
+1. **Problem:** The bell does not ring.  
+   **Solution:** Check the 230V AC connections and ensure the relay is functioning.
+2. **Problem:** The buzzer does not sound.  
+   **Solution:** Verify the GPIO pin configuration and ensure it's correctly connected.
+3. **Problem:** ESP32 not powering on.  
+   **Solution:** Check the power supply and connection to the ESP32.
+
+---
+
+Please follow this guide for setting up and troubleshooting your ESP32 Automatic Bell System. Always adhere to safety guidelines when working with electrical components.
